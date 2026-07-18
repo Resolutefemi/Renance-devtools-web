@@ -29,7 +29,7 @@ export default function About() {
           <div className="space-y-1">
             <div className="flex items-center justify-between py-4 border-b border-white/5">
               <span className="text-text-gray text-sm font-medium">VERSION</span>
-              <span className="font-bold text-lg">5.0.0</span>
+              <span className="font-bold text-lg">3.1.0</span>
             </div>
             <div className="flex items-center justify-between py-4 border-b border-white/5">
               <span className="text-text-gray text-sm font-medium">COMMANDS</span>
