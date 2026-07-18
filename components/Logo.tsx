@@ -227,7 +227,7 @@ const Logo = () => {
       >
         <span className="text-[10px] tracking-[0.35em] text-white/10 uppercase">SHELL v1.0</span>
         <div className="w-1 h-1 rounded-full bg-primary-crimson shadow-[0_0_6px_#CC001E] animate-pulse" />
-        <span className="text-[10px] tracking-[0.35em] text-white/10 uppercase">v5.0</span>
+        <span className="text-[10px] tracking-[0.35em] text-white/10 uppercase">v3.1</span>
         <div className="w-1 h-1 rounded-full bg-primary-crimson shadow-[0_0_6px_#CC001E] animate-pulse" />
         <span className="text-[10px] tracking-[0.35em] text-white/10 uppercase">EST. 2025</span>
       </motion.div>
