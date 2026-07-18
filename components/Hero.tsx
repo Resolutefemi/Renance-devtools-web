@@ -37,7 +37,7 @@ export default function Hero() {
         <div className="animate-in [animation-delay:100ms] mb-8">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-crimson/10 border border-primary-crimson/20 rounded-full text-xs font-bold tracking-[0.2em] text-primary-crimson uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-primary-crimson animate-pulse" />
-            VERSION 5.0 OUT NOW
+            VERSION 3.1 OUT NOW
           </span>
         </div>
 
