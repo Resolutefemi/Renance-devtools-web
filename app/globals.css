@@ -32,6 +32,7 @@ body {
   color: var(--text-white);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -53,7 +54,6 @@ button {
   border-bottom: 1px solid var(--glass-border);
 }
 
-/* Fix Tailwind container conflict — use a unique class name */
 .container-main {
   max-width: 1200px;
   margin: 0 auto;
@@ -68,42 +68,21 @@ button {
   pointer-events: none;
 }
 
-/* Floating particles */
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 20, 60, 0.8), rgba(0, 112, 243, 0.4));
-  box-shadow: 0 0 6px rgba(220, 20, 60, 0.4), 0 0 12px rgba(0, 112, 243, 0.2);
-  will-change: transform, opacity;
-}
-
+/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes spin-reverse {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
-}
-
-@keyframes drift {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.6;
-  }
-  25% {
-    transform: translate(15px, -25px) scale(1.1);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(-10px, -50px) scale(0.9);
-    opacity: 0.4;
-  }
-  75% {
-    transform: translate(20px, -30px) scale(1.05);
-    opacity: 0.8;
-  }
 }
 
 @keyframes animate-rotate {
@@ -113,12 +92,12 @@ button {
 
 @keyframes pulse-glow {
   0%, 100% {
-    opacity: 0.4;
+    opacity: 0.3;
     filter: blur(0px);
   }
   50% {
-    opacity: 0.8;
-    filter: blur(2px);
+    opacity: 0.7;
+    filter: blur(1.5px);
   }
 }
 
@@ -132,6 +111,7 @@ button {
 
 .animate-in {
   animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
 }
 
 .animate-rotate {
@@ -141,4 +121,33 @@ button {
 
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(220, 20, 60, 0.3);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 20, 60, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 20, 60, 0.5);
 }
