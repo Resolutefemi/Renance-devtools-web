@@ -11,7 +11,7 @@ export default function Features() {
       color: "border-accent-orange/20",
       bg: "bg-accent-orange/5",
       hover: "hover:border-accent-orange/50",
-      badge: "NEW IN v5",
+      badge: "NEW IN v3.1",
     },
     {
       id: "network",
@@ -21,7 +21,7 @@ export default function Features() {
       color: "border-primary-crimson/20",
       bg: "bg-primary-crimson/5",
       hover: "hover:border-primary-crimson/50",
-      badge: "NEW IN v5",
+      badge: "NEW IN v3.1",
     },
     {
       id: "system",
@@ -31,7 +31,7 @@ export default function Features() {
       color: "border-secondary-blue/20",
       bg: "bg-secondary-blue/5",
       hover: "hover:border-secondary-blue/50",
-      badge: "NEW IN v5",
+      badge: "NEW IN v3.1",
     },
     {
       id: "files",
@@ -117,26 +117,26 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" className="py-32">
+    <section id="features" className="py-16 sm:py-20 md:py-32">
       <div className="container-main">
-        <div className="mb-20">
-          <p className="text-sm font-bold tracking-[0.2em] text-primary-crimson uppercase mb-4">CAPABILITIES</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+        <div className="mb-10 sm:mb-14 md:mb-20">
+          <p className="text-xs sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.2em] text-primary-crimson uppercase mb-3 sm:mb-4">CAPABILITIES</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6">
             Powerful by design. <br />
             <span className="text-text-gray">Effortless by nature.</span>
           </h2>
-          <p className="text-text-gray max-w-2xl text-lg leading-relaxed">
+          <p className="text-text-gray max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed">
             Every category contains specialized commands designed to optimize your workflow.
             All media operations prompt for a filename and save to your Downloads folder automatically.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
           {features.map((f) => (
             <Link
               href={`/commands?cat=${f.id}`}
               key={f.id}
-              className={`group relative p-7 rounded-2xl border ${f.color} ${f.bg} ${f.hover} transition-all duration-500 hover:scale-[1.02] cursor-pointer block overflow-hidden`}
+              className={`group relative p-4 sm:p-5 md:p-7 rounded-xl sm:rounded-2xl border ${f.color} ${f.bg} ${f.hover} transition-all duration-500 hover:scale-[1.02] cursor-pointer block overflow-hidden`}
             >
               {/* New badge */}
               {f.badge && (
@@ -145,9 +145,9 @@ export default function Features() {
                 </span>
               )}
 
-              <div className="mb-5">{f.icon}</div>
-              <h3 className="text-lg font-bold mb-3">{f.title}</h3>
-              <p className="text-text-gray text-sm leading-relaxed">{f.description}</p>
+              <div className="mb-3 sm:mb-4 md:mb-5">{f.icon}</div>
+              <h3 className="text-base sm:text-lg font-bold mb-2 sm:mb-3">{f.title}</h3>
+              <p className="text-text-gray text-xs sm:text-sm leading-relaxed">{f.description}</p>
             </Link>
           ))}
         </div>
