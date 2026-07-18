@@ -14,7 +14,7 @@ export default function Home() {
       <About />
       
       <footer className="py-20 border-t border-white/5">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="container-main flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-xl font-bold tracking-tighter">
             <span className="text-primary-crimson">Renance</span> DevTools
           </div>
@@ -26,7 +26,7 @@ export default function Home() {
           </div>
           
           <div className="text-xs text-text-gray tracking-widest uppercase">
-            © 2026 RENANCE DT. ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} RENANCE DT. ALL RIGHTS RESERVED.
           </div>
         </div>
       </footer>

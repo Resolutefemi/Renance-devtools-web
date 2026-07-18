@@ -14,6 +14,10 @@
   --glass-border: rgba(255, 255, 255, 0.1);
 }
 
+html {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -49,10 +53,28 @@ button {
   border-bottom: 1px solid var(--glass-border);
 }
 
-.container {
+/* Fix Tailwind container conflict — use a unique class name */
+.container-main {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+/* Hero background */
+.hero-bg-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.8), rgba(0, 112, 243, 0.4));
+  box-shadow: 0 0 6px rgba(220, 20, 60, 0.4), 0 0 12px rgba(0, 112, 243, 0.2);
+  will-change: transform, opacity;
 }
 
 @keyframes fadeIn {
@@ -65,6 +87,41 @@ button {
   to { transform: rotate(0deg); }
 }
 
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(15px, -25px) scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-10px, -50px) scale(0.9);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(20px, -30px) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes animate-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(2px);
+  }
+}
+
 .animate-spin-slow {
   animation: spin 20s linear infinite;
 }
@@ -75,4 +132,13 @@ button {
 
 .animate-in {
   animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rotate {
+  animation: animate-rotate 30s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
 }

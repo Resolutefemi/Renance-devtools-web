@@ -37,7 +37,7 @@ export default function Newsletter() {
 
   return (
     <section className="py-40 bg-white/5 border-y border-white/10">
-      <div className="container flex flex-col items-center text-center">
+      <div className="container-main flex flex-col items-center text-center">
         <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8">
           Join the <br />
           <span className="text-primary-crimson">Renance Elite.</span>

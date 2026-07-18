@@ -18,15 +18,15 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Commands", href: "/commands" },
-    { name: "Deploy", href: "#features" },
-    { name: "Media", href: "#features" },
-    { name: "Hacker", href: "#features" },
+    { name: "Deploy", href: "/commands?cat=deploy" },
+    { name: "Media", href: "/commands?cat=media" },
+    { name: "Hacker", href: "/commands?cat=hacker" },
     { name: "About", href: "#about" },
   ];
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${isScrolled ? "glass py-3" : "py-6"} bg-black/10 backdrop-blur-md border-b border-white/5`}>
-      <div className="container flex items-center justify-between">
+      <div className="container-main flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold tracking-tighter flex items-center gap-2">
           <span className="text-primary-crimson">Renance</span>
           <span className="text-text-white">DevTools</span>

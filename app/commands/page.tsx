@@ -28,7 +28,7 @@ function CommandsContent() {
     if (showPreloader) {
       const timer = setTimeout(() => {
         setShowPreloader(false);
-      }, 4500);
+      }, 2000);
       return () => clearTimeout(timer);
     }
   }, [showPreloader]);
@@ -49,7 +49,17 @@ function CommandsContent() {
   }, [activeCategory, searchQuery]);
 
   if (showPreloader) {
-    return <Logo />;
+    return (
+      <div className="relative">
+        <Logo />
+        <button
+          onClick={() => setShowPreloader(false)}
+          className="fixed bottom-20 z-20 px-6 py-2 bg-white/10 border border-white/20 rounded-full text-xs tracking-widest text-white/40 hover:text-white hover:bg-white/20 transition-all"
+        >
+          SKIP
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -57,7 +67,7 @@ function CommandsContent() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_50%_-20%,#3a0008,transparent_60%)] pointer-events-none" />
       
       <nav className="sticky top-0 z-[100] border-b border-white/5 bg-black/40 backdrop-blur-xl">
-        <div className="container flex h-20 items-center justify-between">
+        <div className="container-main flex h-20 items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <ArrowLeft className="text-text-gray group-hover:text-primary-crimson transition-colors" size={20} />
             <span className="text-xl font-bold tracking-tighter">
@@ -66,12 +76,12 @@ function CommandsContent() {
           </Link>
           <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold tracking-widest text-white/40 uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse" />
-            V3.0.0 STABLE_BUILD
+            V4.0.0 STABLE_BUILD
           </div>
         </div>
       </nav>
 
-      <div className="container py-20 relative z-10">
+      <div className="container-main py-20 relative z-10">
         <div className="mb-20 max-w-3xl">
           <motion.h2 initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="text-xs font-bold tracking-[0.4em] text-primary-crimson uppercase mb-6">
             Command Explorer
@@ -88,7 +98,7 @@ function CommandsContent() {
         <div className="flex flex-col lg:flex-row gap-8 mb-16 sticky top-24 z-[90] py-4 bg-bg-black/50 backdrop-blur-md rounded-[2rem] px-4 -mx-4 border border-white/5 shadow-2xl">
           <div className="relative flex-1 group">
             <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-text-gray group-focus-within:text-primary-crimson transition-colors" size={20} />
-            <input type="text" placeholder="Search 200+ commands..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-16 pr-8 py-6 bg-white/5 border border-white/10 rounded-[2rem] outline-none focus:border-primary-crimson/50 focus:bg-white/[0.08] transition-all text-lg" />
+            <input type="text" placeholder="Search 220+ commands..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-16 pr-8 py-6 bg-white/5 border border-white/10 rounded-[2rem] outline-none focus:border-primary-crimson/50 focus:bg-white/[0.08] transition-all text-lg" />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button onClick={() => setActiveCategory("all")} className={`px-6 py-3 rounded-full text-sm font-bold transition-all ${activeCategory === "all" ? "bg-primary-crimson text-white" : "bg-white/5 text-text-gray hover:bg-white/10"}`}>

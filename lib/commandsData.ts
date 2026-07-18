@@ -125,6 +125,22 @@ export const categories: Category[] = [
         longDesc: "Uses the Pillow (PIL) library to optimize JPG and PNG files, reducing file size by up to 80%.",
         usage: "dt compress",
         proTip: "Recursively processes the entire folder, skipping node_modules and .git by default."
+      },
+      {
+        name: "convert",
+        shortDesc: "Convert media files between formats.",
+        longDesc: "A versatile format converter powered by FFmpeg that handles video, audio, and image conversions. Supports MP4, AVI, MKV, WebM, MP3, WAV, PNG, and WebP with automatic codec selection.",
+        usage: "dt convert <input_file> <output_format>",
+        flags: ["--quality", "--resolution", "--bitrate"],
+        proTip: "Use 'webp' as the output format to convert PNGs into lightweight WebP images for the web."
+      },
+      {
+        name: "dm",
+        shortDesc: "Download media from URLs instantly.",
+        longDesc: "Downloads videos, audio, or images from supported URLs using yt-dlp and requests. Automatically detects media type and picks the best quality available.",
+        usage: "dt dm <url>",
+        flags: ["--audio-only", "--quality", "--output"],
+        proTip: "Add --audio-only to rip just the MP3 from YouTube or SoundCloud links."
       }
     ]
   },

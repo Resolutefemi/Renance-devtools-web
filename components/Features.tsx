@@ -115,7 +115,7 @@ export default function Features() {
 
   return (
     <section id="features" className="py-32">
-      <div className="container">
+      <div className="container-main">
         <div className="mb-20">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
             Powerful by design. <br />
@@ -128,10 +128,10 @@ export default function Features() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((f, i) => (
+          {features.map((f) => (
             <Link 
               href={`/commands?cat=${f.id}`}
-              key={i}
+              key={f.id}
               className={`group p-8 rounded-3xl border ${f.color} ${f.bg} ${f.hover} transition-all duration-500 hover:scale-[1.02] cursor-pointer block relative overflow-hidden`}
             >
               <div className="mb-6 relative z-10">{f.icon}</div>

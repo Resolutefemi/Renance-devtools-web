@@ -1,7 +1,7 @@
 export default function About() {
   return (
     <section id="about" className="py-32">
-      <div className="container grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+      <div className="container-main grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
         <div>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">
             Built by <br />
@@ -19,11 +19,11 @@ export default function About() {
           <div className="space-y-6 sm:space-y-8">
             <div className="flex items-center justify-between">
               <span className="text-text-gray font-medium">VERSION</span>
-              <span className="font-bold">3.0.0</span>
+              <span className="font-bold">4.0.0</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-text-gray font-medium">COMMANDS</span>
-              <span className="font-bold text-accent-green">215+</span>
+              <span className="font-bold text-accent-green">220+</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="text-text-gray font-medium">PLATFORMS</span>

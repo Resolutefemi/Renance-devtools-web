@@ -40,6 +40,14 @@ const Logo = () => {
       const cx = W / 2, cy = H * 0.38;
       const a = Math.random() * Math.PI * 2;
       const sp = 0.6 + Math.random() * 3;
+      // Improved color palette: crimson, cyan, gold, white
+      const colors = [
+        "#FF1744", "#DC143C", "#FF5252",
+        "#00E5FF", "#00BCD4",
+        "#FFD740", "#FFAB00",
+        "#FFFFFF"
+      ];
+      const col = colors[Math.floor(Math.random() * colors.length)];
       return {
         x: cx + (Math.random() - 0.5) * 80,
         y: cy + (Math.random() - 0.5) * 80,
@@ -48,11 +56,11 @@ const Logo = () => {
         sz: 0.8 + Math.random() * 2.2,
         life: 1,
         decay: 0.008 + Math.random() * 0.02,
-        col: Math.random() < 0.25 ? "#00CCFF" : Math.random() < 0.6 ? "#FF1A33" : "#FFD000",
+        col,
       };
     };
 
-    let embers = Array.from({ length: 28 }, newEmber);
+    let embers = Array.from({ length: 35 }, newEmber);
 
     const drawGrid = () => {
       const vx = W / 2, vy = H * 0.62;
@@ -110,7 +118,8 @@ const Logo = () => {
           p.life = 0.6 + Math.random() * 0.4;
         }
         ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
-        const col = p.ice ? `rgba(0,200,255,` : `rgba(200,0,25,`;
+        // Improved particle colors: crimson, soft blue, white
+        const col = p.ice ? `rgba(0,229,255,` : `rgba(220,20,60,`;
         ctx.fillStyle = col + p.life + ")";
         ctx.fill();
       });
@@ -120,7 +129,7 @@ const Logo = () => {
         if (e.life <= 0) embers[i] = newEmber();
         ctx.save();
         ctx.globalAlpha = e.life * e.life;
-        ctx.shadowColor = e.col; ctx.shadowBlur = 10;
+        ctx.shadowColor = e.col; ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.arc(e.x, e.y, e.sz * e.life, 0, Math.PI * 2);
         ctx.fillStyle = e.col; ctx.fill();
         ctx.restore();
@@ -147,13 +156,18 @@ const Logo = () => {
 
       <div className="relative z-10 flex flex-col items-center gap-0">
         <motion.div 
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
           className="relative flex items-center justify-center"
         >
-          {/* Orbit rings */}
-          <div className="absolute w-[420px] h-[420px] rounded-full border border-primary-crimson/20 animate-spin-slow" />
-          <div className="absolute w-[340px] h-[340px] rounded-full border border-secondary-blue/10 animate-spin-reverse-slow" />
+          {/* Outer orbit ring - crimson with dash */}
+          <div className="absolute w-[460px] h-[460px] rounded-full border border-primary-crimson/10 animate-spin-slow" style={{ borderTopColor: 'rgba(220,20,60,0.5)' }} />
+          {/* Middle orbit ring - blue, reverse */}
+          <div className="absolute w-[380px] h-[380px] rounded-full border border-secondary-blue/10 animate-spin-reverse-slow" style={{ borderBottomColor: 'rgba(0,112,243,0.4)' }} />
+          {/* Inner orbit ring - green, fastest */}
+          <div className="absolute w-[300px] h-[300px] rounded-full border border-accent-green/8" style={{ animation: 'spin 10s linear infinite', borderLeftColor: 'rgba(0,255,0,0.3)' }} />
+          {/* Dashed accent ring */}
+          <div className="absolute w-[340px] h-[340px] rounded-full border border-dashed border-white/5 animate-spin-slow" style={{ animationDuration: '35s' }} />
 
           {/* Logo SVG (The Legendary R) */}
           <svg className="relative z-20 drop-shadow-[0_0_30px_rgba(200,0,30,1)]" width="240" height="270" viewBox="0 0 210 235" fill="none">
@@ -174,14 +188,23 @@ const Logo = () => {
                 <stop offset="55%" stopColor="#00EAFF" stopOpacity="0.4" />
                 <stop offset="100%" stopColor="#00EAFF" stopOpacity="0" />
               </linearGradient>
+              {/* Glow filter */}
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
             </defs>
             <rect x="12" y="8" width="33" height="207" fill="url(#RG)" />
             <path d="M 45 8 L 128 8 L 168 46 L 168 97 L 128 132 L 45 132 Z" fill="url(#RG)" />
             <path d="M 45 36 L 108 36 L 140 62 L 140 88 L 108 114 L 45 114 Z" fill="#04030A" />
             <path d="M 76 132 L 192 225 L 177 225 L 45 132 Z" fill="url(#BG)" />
-            <line x1="76" y1="132" x2="192" y2="225" stroke="url(#ICE)" strokeWidth="1.8" />
+            <line x1="76" y1="132" x2="192" y2="225" stroke="url(#ICE)" strokeWidth="1.8" filter="url(#glow)" />
             <circle cx="76" cy="132" r="5" fill="#FF2040">
-              <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite" />
+              <animate attributeName="r" values="4;7;4" dur="2.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" />
+              <animate attributeName="opacity" values="0.8;1;0.8" dur="2.5s" repeatCount="indefinite" />
             </circle>
           </svg>
         </motion.div>

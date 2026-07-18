@@ -3,6 +3,7 @@
 import { Copy, Terminal } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import HeroBackground from "./HeroBackground";
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
@@ -14,18 +15,19 @@ export default function Hero() {
   };
 
   return (
-    <section className="pt-40 pb-20 overflow-hidden">
-      <div className="container flex flex-col items-center text-center">
+    <section className="pt-40 pb-20 overflow-hidden relative">
+      <HeroBackground />
+      <div className="container-main flex flex-col items-center text-center relative z-10">
         <div className="animate-in [animation-delay:200ms]">
           <h2 className="text-sm font-bold tracking-[0.3em] text-primary-crimson uppercase mb-6">
-            VERSION 3.0 OUT NOW
+            VERSION 4.0 OUT NOW
           </h2>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8">
             One command to <br />
             <span className="text-text-gray">rule them all.</span>
           </h1>
           <p className="max-w-2xl text-xl md:text-2xl text-text-gray mb-12">
-            The ultimate CLI ecosystem for power users. 200+ specialized commands across 14 categories.
+            The ultimate CLI ecosystem for power users. 220+ specialized commands across 14 categories.
           </p>
         </div>
 
